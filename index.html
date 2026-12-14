@@ -165,8 +165,7 @@ $$('[data-car] .track').forEach(function(tr){
   timer=setTimeout(function(){if(pos>=n){go(pos-n,false);void tr.offsetWidth}timer=setTimeout(next,HOLD)},DUR+40)}
  if(reduce||n<2){tr.style.transform='none';vp.style.overflowX='auto';return}
  layout();timer=setTimeout(next,HOLD);
- vp.addEventListener('mouseenter',function(){paused=true});vp.addEventListener('mouseleave',function(){paused=false});
- var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){clearTimeout(timer);layout();timer=setTimeout(next,HOLD)},250)});
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){clearTimeout(timer);layout();timer=setTimeout(next,HOLD)},250)});
 });
 /* resume file is embedded, so it never 404s */
 var rurl=null;function resUrl(){if(!rurl){var s=atob(RESUME_B64),u=new Uint8Array(s.length);for(var k=0;k<s.length;k++)u[k]=s.charCodeAt(k);rurl=URL.createObjectURL(new Blob([u],{type:'application/pdf'}))}return rurl}
