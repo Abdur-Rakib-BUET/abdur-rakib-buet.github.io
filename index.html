@@ -20,9 +20,9 @@
   Normal visitors never see it.
 
   In edit mode you can click any text to change it, add / delete / reorder
-  sections and items, click images to upload, change the theme, and press
-  "Download index.html" to get the updated file. Then upload that file to
-  your GitHub repository to publish the changes.
+  sections and items, click images to upload, set a custom Resume PDF link,
+  change the theme, and press "Download index.html" to get the updated file.
+  Then upload that file to your GitHub repository to publish the changes.
 
   Your content lives in the JSON block below (id="site-data").
   The download button rewrites it for you - you never have to edit it by hand.
@@ -31,6 +31,29 @@
 
 <style>
   /* ---------- THEMES ---------- */
+  [data-theme="buet-crimson"] {
+    --bg: #f6f7fa;
+    --surface: #ffffff;
+    --surface-alt: #f2f4f9;
+    --text: #131d2c;
+    --muted: #505e72;
+    --primary: #0e1f36;
+    --primary-2: #1a3558;
+    --accent: #a31c30;
+    --accent-2: #c6973f;
+    --accent-soft: rgba(163, 28, 48, 0.11);
+    --border: #dde2ec;
+    --nav-bg: rgba(14, 31, 54, 0.94);
+    --hero-bg: radial-gradient(circle at 86% 14%, rgba(163, 28, 48, 0.14), transparent 44%),
+               radial-gradient(circle at 10% 88%, rgba(14, 31, 54, 0.09), transparent 46%),
+               #ffffff;
+    --grid-dot: rgba(14, 31, 54, 0.08);
+    --shadow-sm: 0 4px 14px rgba(14, 31, 54, 0.06);
+    --shadow-md: 0 16px 36px rgba(14, 31, 54, 0.12);
+    --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+    --btn-text: #ffffff;
+  }
+
   [data-theme="businessman"] {
     --bg: #f4f6fa;
     --surface: #ffffff;
@@ -40,6 +63,7 @@
     --primary: #0f2942;
     --primary-2: #1c446c;
     --accent: #c59b43;
+    --accent-2: #0f2942;
     --accent-soft: rgba(197, 155, 67, 0.14);
     --border: #dce3ee;
     --nav-bg: rgba(15, 41, 66, 0.92);
@@ -53,6 +77,29 @@
     --btn-text: #ffffff;
   }
 
+  [data-theme="dark"] {
+    --bg: #0b1017;
+    --surface: #131b26;
+    --surface-alt: #1b2636;
+    --text: #edf2f8;
+    --muted: #98a7ba;
+    --primary: #63a4ff;
+    --primary-2: #3b82f6;
+    --accent: #e5485b;
+    --accent-2: #f3c14b;
+    --accent-soft: rgba(229, 72, 91, 0.16);
+    --border: #253244;
+    --nav-bg: rgba(11, 16, 23, 0.90);
+    --hero-bg: radial-gradient(circle at 85% 18%, rgba(229, 72, 91, 0.15), transparent 42%),
+               radial-gradient(circle at 12% 85%, rgba(99, 164, 255, 0.14), transparent 46%),
+               #101722;
+    --grid-dot: rgba(255, 255, 255, 0.06);
+    --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.45);
+    --font-head: "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
+    --btn-text: #0b1017;
+  }
+
   [data-theme="modern-light"] {
     --bg: #f7f9fc;
     --surface: #ffffff;
@@ -62,9 +109,10 @@
     --primary: #2554e8;
     --primary-2: #1b3fb3;
     --accent: #0ea57a;
+    --accent-2: #2554e8;
     --accent-soft: rgba(14, 165, 122, 0.13);
     --border: #e2e8f2;
-    --nav-bg: rgba(255, 255, 255, 0.9);
+    --nav-bg: rgba(255, 255, 255, 0.92);
     --hero-bg: radial-gradient(circle at 88% 12%, rgba(37, 84, 232, 0.12), transparent 44%),
                radial-gradient(circle at 8% 82%, rgba(14, 165, 122, 0.12), transparent 44%),
                #ffffff;
@@ -73,28 +121,6 @@
     --shadow-md: 0 16px 34px rgba(37, 84, 232, 0.12);
     --font-head: "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
     --btn-text: #ffffff;
-  }
-
-  [data-theme="dark"] {
-    --bg: #0b1017;
-    --surface: #131b26;
-    --surface-alt: #1b2636;
-    --text: #edf2f8;
-    --muted: #98a7ba;
-    --primary: #63a4ff;
-    --primary-2: #3b82f6;
-    --accent: #f3c14b;
-    --accent-soft: rgba(243, 193, 75, 0.14);
-    --border: #253244;
-    --nav-bg: rgba(11, 16, 23, 0.88);
-    --hero-bg: radial-gradient(circle at 85% 18%, rgba(99, 164, 255, 0.16), transparent 42%),
-               radial-gradient(circle at 12% 85%, rgba(243, 193, 75, 0.10), transparent 45%),
-               #101722;
-    --grid-dot: rgba(255, 255, 255, 0.06);
-    --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.28);
-    --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.45);
-    --font-head: "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
-    --btn-text: #0b1017;
   }
 
   [data-theme="warm"] {
@@ -106,6 +132,7 @@
     --primary: #7c3f21;
     --primary-2: #5c2c15;
     --accent: #d48935;
+    --accent-2: #7c3f21;
     --accent-soft: rgba(212, 137, 53, 0.15);
     --border: #e8dccd;
     --nav-bg: rgba(124, 63, 33, 0.94);
@@ -151,13 +178,13 @@
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
   }
   header.site::before {
     content: "";
     display: block;
-    height: 3px;
-    background: linear-gradient(90deg, var(--accent), var(--primary-2), var(--accent));
+    height: 3.5px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
   }
   header.site .wrap {
     display: flex;
@@ -175,19 +202,21 @@
     gap: 10px;
   }
   .brand-mark {
-    width: 34px;
-    height: 34px;
+    width: 35px;
+    height: 35px;
     border-radius: 9px;
-    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #fff));
-    color: #101824;
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 76%, #000));
+    color: #ffffff;
     font-weight: 800;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     display: grid;
     place-items: center;
-    letter-spacing: 0.03em;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
     flex-shrink: 0;
   }
+  [data-theme="businessman"] .brand-mark { color: #0f1b2b; }
   .brand {
     color: #fff;
     font-family: var(--font-head);
@@ -198,9 +227,9 @@
   nav { display: flex; gap: 4px; flex-wrap: wrap; }
   nav a {
     color: rgba(255, 255, 255, 0.86);
-    padding: 7px 13px;
+    padding: 7px 12px;
     border-radius: 8px;
-    font-size: 0.88rem;
+    font-size: 0.87rem;
     font-weight: 600;
     transition: background .2s, color .2s;
   }
@@ -210,7 +239,6 @@
     text-decoration: none;
   }
 
-  /* Light nav adjustments for modern-light theme */
   [data-theme="modern-light"] header.site {
     border-bottom: 1px solid var(--border);
     box-shadow: 0 4px 20px rgba(17, 24, 39, 0.05);
@@ -229,9 +257,7 @@
   .block:nth-of-type(even):not(.hero) {
     background: color-mix(in srgb, var(--surface) 55%, var(--bg));
   }
-  .sec-head {
-    margin-bottom: 34px;
-  }
+  .sec-head { margin-bottom: 34px; }
   .sec-eyebrow {
     display: inline-flex;
     align-items: center;
@@ -258,7 +284,7 @@
     position: absolute;
     left: 0;
     bottom: 0;
-    width: 62px;
+    width: 64px;
     height: 3.5px;
     border-radius: 99px;
     background: linear-gradient(90deg, var(--accent), var(--primary));
@@ -278,6 +304,7 @@
     background-size: 24px 24px;
     pointer-events: none;
     mask-image: linear-gradient(180deg, rgba(0,0,0,0.85), rgba(0,0,0,0.15));
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.85), rgba(0,0,0,0.15));
   }
   .hero .wrap { position: relative; z-index: 1; }
   .hero-grid {
@@ -297,8 +324,8 @@
     position: absolute;
     inset: -8px;
     border-radius: 50%;
-    background: conic-gradient(from 135deg, var(--accent), var(--primary), var(--accent), transparent 78%);
-    opacity: 0.85;
+    background: conic-gradient(from 135deg, var(--accent), var(--primary), var(--accent-2), var(--accent), transparent 82%);
+    opacity: 0.9;
   }
   .avatar-frame::after {
     content: "";
@@ -336,13 +363,12 @@
     padding: 6px 14px;
     border-radius: 99px;
     background: var(--accent-soft);
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-    color: var(--primary);
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+    color: var(--accent);
     font-size: 0.82rem;
     font-weight: 700;
     margin-bottom: 16px;
   }
-  [data-theme="dark"] .hero-badge { color: var(--accent); }
   .hero-badge .pulse {
     width: 8px;
     height: 8px;
@@ -361,14 +387,14 @@
   .hero .role {
     color: var(--accent);
     font-weight: 700;
-    font-size: 1.06rem;
+    font-size: 1.04rem;
     margin: 10px 0 16px;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.015em;
   }
   .hero p {
     color: var(--muted);
-    max-width: 620px;
-    font-size: 1.02rem;
+    max-width: 630px;
+    font-size: 1.01rem;
   }
   .hero-actions {
     display: flex;
@@ -383,10 +409,13 @@
     gap: 8px;
     background: linear-gradient(135deg, var(--primary), var(--primary-2));
     color: var(--btn-text);
-    padding: 11px 22px;
+    padding: 11px 21px;
     border-radius: 10px;
+    border: 0;
+    font-family: inherit;
     font-weight: 700;
-    font-size: 0.93rem;
+    font-size: 0.92rem;
+    cursor: pointer;
     box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 26%, transparent);
     transition: transform .2s, box-shadow .2s, opacity .2s;
   }
@@ -394,6 +423,15 @@
     text-decoration: none;
     transform: translateY(-2px);
     box-shadow: 0 12px 24px color-mix(in srgb, var(--primary) 34%, transparent);
+  }
+  .btn.accent-btn {
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 78%, #000));
+    color: #ffffff;
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  [data-theme="businessman"] .btn.accent-btn { color: #101824; }
+  .btn.accent-btn:hover {
+    box-shadow: 0 12px 24px color-mix(in srgb, var(--accent) 42%, transparent);
   }
   .btn.outline {
     background: var(--surface);
@@ -405,7 +443,7 @@
     border-color: var(--accent);
     background: var(--surface-alt);
   }
-  .btn svg { width: 17px; height: 17px; }
+  .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
 
   /* Hero Highlights / Stats Strip */
   .stats-grid {
@@ -431,11 +469,11 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--accent), transparent);
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), transparent);
   }
   body:not(.editing) .stat-card:hover {
     transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
   }
   .stat-val {
     font-family: var(--font-head);
@@ -459,10 +497,7 @@
     padding: 30px 32px;
     box-shadow: var(--shadow-sm);
   }
-  .about-text {
-    font-size: 1.01rem;
-    color: var(--text);
-  }
+  .about-text { font-size: 1.01rem; color: var(--text); }
   .skills-title {
     margin-top: 26px;
     margin-bottom: 12px;
@@ -473,11 +508,7 @@
     color: var(--muted);
     font-weight: 600;
   }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .tags span {
     background: var(--surface-alt);
     border: 1px solid var(--border);
@@ -486,7 +517,15 @@
     font-weight: 600;
     padding: 5px 13px;
     border-radius: 99px;
-    transition: border-color .2s, transform .2s, background .2s;
+    transition: border-color .2s, transform .2s;
+  }
+  /* FIX: editable fields nested inside a tag pill must not get a second pill style */
+  .tags span span {
+    background: none;
+    border: 0;
+    padding: 0;
+    border-radius: 0;
+    transition: none;
   }
   body:not(.editing) .tags span:hover {
     border-color: var(--accent);
@@ -538,10 +577,10 @@
     font-family: var(--font-mono);
     background:
       radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px),
-      linear-gradient(135deg, var(--surface-alt), color-mix(in srgb, var(--primary) 8%, var(--surface)));
+      linear-gradient(135deg, var(--surface-alt), color-mix(in srgb, var(--accent) 8%, var(--surface)));
     background-size: 16px 16px, 100% 100%;
   }
-  .imgph svg { width: 34px; height: 34px; opacity: 0.55; color: var(--primary); }
+  .imgph svg { width: 34px; height: 34px; opacity: 0.55; color: var(--accent); }
   .card .body {
     padding: 22px 24px 24px;
     display: flex;
@@ -562,7 +601,7 @@
   }
   .desc-rich p + p { margin-top: 8px; }
   .desc-rich strong.k {
-    color: var(--primary);
+    color: var(--accent);
     font-family: var(--font-mono);
     font-size: 0.78rem;
     letter-spacing: 0.04em;
@@ -570,6 +609,7 @@
   }
   .card .tags { margin-top: 16px; }
   .card .tags span { font-size: 0.76rem; padding: 3px 10px; }
+  .card .tags span span { padding: 0; }
   .card-foot { margin-top: auto; padding-top: 16px; }
   .proj-link {
     display: inline-flex;
@@ -591,7 +631,6 @@
     transform: translateX(2px);
   }
 
-  /* Flagship featured first project on desktop */
   @media (min-width: 860px) {
     body:not(.editing) .cards .card:first-child {
       grid-column: 1 / -1;
@@ -610,8 +649,8 @@
       top: 14px;
       left: 14px;
       z-index: 4;
-      background: var(--primary);
-      color: var(--btn-text);
+      background: var(--accent);
+      color: #ffffff;
       font-family: var(--font-mono);
       font-size: 0.7rem;
       font-weight: 700;
@@ -620,6 +659,8 @@
       border-radius: 99px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
+    /* FIX: data-theme lives ON <body>, so it must be attached to body (not an ancestor selector) */
+    body[data-theme="businessman"]:not(.editing) .cards .card:first-child::before { color: #101824; }
   }
 
   /* ---------- TIMELINE (EXPERIENCE & EDUCATION) ---------- */
@@ -675,22 +716,9 @@
     border-radius: 99px;
     margin-bottom: 8px;
   }
-  .timeline h3 {
-    color: var(--primary);
-    font-family: var(--font-head);
-    font-size: 1.18rem;
-  }
-  .timeline .place {
-    color: var(--text);
-    font-weight: 600;
-    font-size: 0.94rem;
-    margin-top: 2px;
-  }
-  .timeline .desc {
-    color: var(--muted);
-    font-size: 0.92rem;
-    margin-top: 8px;
-  }
+  .timeline h3 { color: var(--primary); font-family: var(--font-head); font-size: 1.18rem; }
+  .timeline .place { color: var(--text); font-weight: 600; font-size: 0.94rem; margin-top: 2px; }
+  .timeline .desc { color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
 
   /* ---------- ACHIEVEMENTS GRID ---------- */
   .awards-grid {
@@ -736,18 +764,8 @@
     color: var(--accent);
     margin-bottom: 4px;
   }
-  .award-card h3 {
-    font-family: var(--font-head);
-    color: var(--primary);
-    font-size: 1.04rem;
-    line-height: 1.3;
-    margin-bottom: 5px;
-  }
-  .award-card p {
-    color: var(--muted);
-    font-size: 0.88rem;
-    line-height: 1.55;
-  }
+  .award-card h3 { font-family: var(--font-head); color: var(--primary); font-size: 1.04rem; line-height: 1.3; margin-bottom: 5px; }
+  .award-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.55; }
 
   /* ---------- LANGUAGES & INTERESTS ---------- */
   .lang-grid {
@@ -763,17 +781,8 @@
     position: relative;
     box-shadow: var(--shadow-sm);
   }
-  .lang-card h3 {
-    color: var(--primary);
-    font-family: var(--font-head);
-    font-size: 1.05rem;
-  }
-  .lang-card p {
-    color: var(--accent);
-    font-size: 0.84rem;
-    font-weight: 600;
-    margin-top: 3px;
-  }
+  .lang-card h3 { color: var(--primary); font-family: var(--font-head); font-size: 1.05rem; }
+  .lang-card p { color: var(--accent); font-size: 0.84rem; font-weight: 600; margin-top: 3px; }
 
   /* ---------- CONTACT ---------- */
   .contact-grid {
@@ -802,8 +811,8 @@
     width: 42px;
     height: 42px;
     border-radius: 10px;
-    background: var(--surface-alt);
-    color: var(--primary);
+    background: var(--accent-soft);
+    color: var(--accent);
     display: grid;
     place-items: center;
     flex-shrink: 0;
@@ -838,17 +847,117 @@
   /* ---------- FOOTER ---------- */
   footer {
     background: var(--primary);
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(255, 255, 255, 0.9);
     text-align: center;
     padding: 28px 20px;
     font-size: 0.9rem;
+    border-top: 3px solid var(--accent);
   }
-  [data-theme="dark"] footer { background: #101722; border-top: 1px solid var(--border); }
-  footer .foot-sub {
-    opacity: 0.72;
-    font-size: 0.8rem;
-    margin-top: 4px;
+  [data-theme="dark"] footer { background: #101722; }
+  footer .foot-sub { opacity: 0.75; font-size: 0.8rem; margin-top: 4px; }
+
+  /* ---------- BUILT-IN RESUME PDF MODAL ---------- */
+  #resumeModal {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(10, 16, 28, 0.74);
+    backdrop-filter: blur(6px);
+    display: none;
+    overflow-y: auto;
+    padding: 28px 16px 48px;
   }
+  #resumeModal.open { display: block; }
+  .rm-bar {
+    max-width: 820px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #121a27;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid #2a374b;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+  .rm-bar span { font-size: 0.88rem; opacity: 0.9; }
+  .rm-actions { display: flex; gap: 8px; }
+  .rm-btn {
+    border: 1px solid #3c4d66;
+    background: #1f2a3c;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rm-btn:hover { background: #2a3850; }
+  .rm-btn.print { background: var(--accent); border-color: var(--accent); color: #fff; }
+  [data-theme="businessman"] .rm-btn.print { color: #101824; }
+
+  .resume-sheet {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #ffffff;
+    color: #161d29;
+    padding: 42px 46px;
+    border-radius: 10px;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .rs-head {
+    border-bottom: 2.5px solid #0e1f36;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .rs-head h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.95rem;
+    color: #0e1f36;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+  }
+  .rs-sub { color: #a31c30; font-weight: 700; font-size: 0.93rem; margin-top: 3px; }
+  .rs-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: #3d4b5e;
+  }
+  .rs-sec { margin-bottom: 16px; }
+  .rs-sec h2 {
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #a31c30;
+    border-bottom: 1px solid #d7dde8;
+    padding-bottom: 4px;
+    margin-bottom: 9px;
+    font-weight: 800;
+  }
+  .rs-row { margin-bottom: 10px; }
+  .rs-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .rs-row-top strong { color: #0e1f36; font-size: 0.94rem; }
+  .rs-row-top span { font-size: 0.8rem; color: #546275; font-weight: 600; }
+  .rs-place { font-size: 0.86rem; font-weight: 600; color: #2f3d52; }
+  .rs-desc { font-size: 0.84rem; color: #3f4d61; margin-top: 2px; }
+  .rs-list { padding-left: 18px; font-size: 0.84rem; color: #2b384a; }
+  .rs-list li { margin-bottom: 4px; }
+  .rs-inline { font-size: 0.84rem; color: #2b384a; }
 
   /* ---------- SCROLL REVEAL ---------- */
   body:not(.editing) .reveal {
@@ -856,10 +965,7 @@
     transform: translateY(18px);
     transition: opacity .55s ease, transform .55s ease;
   }
-  body:not(.editing) .reveal.in {
-    opacity: 1;
-    transform: none;
-  }
+  body:not(.editing) .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     body:not(.editing) .reveal { opacity: 1; transform: none; transition: none; }
   }
@@ -944,15 +1050,16 @@
     z-index: 40;
     border: 0;
     background: var(--accent);
-    color: #111827;
+    color: #ffffff;
     padding: 12px 20px;
     border-radius: 99px;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
     font-family: inherit;
     font-size: 0.92rem;
   }
+  [data-theme="businessman"] #editToggle { color: #101824; }
   body.editing #editToggle { display: none; }
   #editbar {
     position: fixed;
@@ -972,6 +1079,7 @@
     box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.38);
     font-size: 0.86rem;
   }
+  #editbar[hidden] { display: none; }
   #editbar label { opacity: 0.88; display: flex; align-items: center; gap: 6px; }
   #editbar select, #editbar button {
     font-family: inherit;
@@ -987,9 +1095,10 @@
   #editbar button.primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #111827;
+    color: #ffffff;
     font-weight: 800;
   }
+  [data-theme="businessman"] #editbar button.primary { color: #101824; }
   #editbar .sep { width: 1px; height: 24px; background: #323e4f; }
   body.editing { padding-bottom: 90px; }
   #toast {
@@ -1002,7 +1111,7 @@
     padding: 10px 18px;
     border-radius: 9px;
     border: 1px solid #334155;
-    z-index: 60;
+    z-index: 90;
     opacity: 0;
     pointer-events: none;
     transition: opacity .25s;
@@ -1022,17 +1131,42 @@
     .cards { grid-template-columns: 1fr; }
     .block { padding: 56px 0; }
     .about-box { padding: 22px 20px; }
+    .resume-sheet { padding: 24px 20px; }
     .ctrl { top: 8px; right: 8px; }
   }
   @media print {
-    header.site, #editui, #toast, .hero-actions { display: none !important; }
-    .block { padding: 24px 0; break-inside: avoid; }
-    body { background: #fff; color: #000; }
+    body.printing-resume { overflow: visible !important; }
+    body.printing-resume header.site,
+    body.printing-resume main,
+    body.printing-resume footer,
+    body.printing-resume #editui,
+    body.printing-resume #toast,
+    body.printing-resume .rm-bar { display: none !important; }
+    body.printing-resume #resumeModal {
+      display: block !important;
+      position: static !important;
+      background: #fff !important;
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+    body.printing-resume .resume-sheet {
+      box-shadow: none !important;
+      max-width: 100% !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
+    body:not(.printing-resume) header.site,
+    body:not(.printing-resume) #editui,
+    body:not(.printing-resume) #toast,
+    body:not(.printing-resume) #resumeModal,
+    body:not(.printing-resume) .hero-actions { display: none !important; }
+    body:not(.printing-resume) .block { padding: 24px 0; break-inside: avoid; }
+    body { background: #fff !important; color: #000 !important; }
   }
 </style>
 </head>
 
-<body data-theme="businessman">
+<body data-theme="buet-crimson">
 
 <header class="site">
   <div class="wrap">
@@ -1051,6 +1185,7 @@
   <div class="foot-sub">Mechanical Engineering Portfolio • Bangladesh University of Engineering and Technology (BUET)</div>
 </footer>
 
+<div id="resumeModal" aria-hidden="true"></div>
 <div id="editui"></div>
 <div id="toast"></div>
 <input type="file" id="filepick" accept="image/*" hidden>
@@ -1059,7 +1194,7 @@
 <script id="site-data" type="application/json">
 {
   "name": "ABDUR RAKIB",
-  "theme": "businessman",
+  "theme": "buet-crimson",
   "sections": [
     {
       "id": "s1",
@@ -1069,18 +1204,19 @@
       "role": "Mechanical Engineering Undergraduate • Robotics, Embedded Systems & First-Principles Prototyping",
       "intro": "I'm a BUET Mechanical Engineering student and hands-on builder combining analytical rigor with real-world fabrication. From autonomous surface-water robotics and embedded sensor networks to national Olympiad problem solving, I turn first-principles physics into working systems.",
       "image": "https://drive.google.com/thumbnail?id=11TWU7gVgoR0QLdshPChj8H2q9OoYV2yO&sz=w1000",
+      "resumeUrl": "",
       "stats": [
         { "value": "4.00 / 4.00", "label": "BUET Departmental CGPA" },
         { "value": "15+", "label": "National & Olympiad Awards" },
         { "value": "5+", "label": "Hardware & Lab Prototypes" },
-        { "value": "4", "label": "Languages Spoken" }
+        { "value": "2+ Yrs", "label": "Teaching & STEM Mentoring" }
       ]
     },
     {
       "id": "s2",
       "type": "about",
       "title": "About Me",
-      "text": "I'm Abdur Rakib, a Mechanical Engineering undergraduate at Bangladesh University of Engineering and Technology (BUET), maintaining a 4.00 / 4.00 CGPA with a strong drive to translate first-principles physics and mathematics into functional hardware and software.\n\nMy core strengths span analytical problem-solving, embedded systems, mechatronics, and experimental prototyping. Whether building autonomous surface robotics like S.W.A.M.P. — integrating microcontrollers, GPS path planning, sensor arrays, and computer vision — or investigating thermal contact conductance and precision analog circuits in the lab, I thrive at the intersection of theory and execution.\n\nRooted in a competitive Physics, Math, and Debate background, I also value leadership and community impact through Volunteer for Bangladesh and my earlier tenure as Olympiad Secretary at NASC. Outside the lab, I enjoy solving challenging problems, practicing Nazrul Sangeet, and hands-on crafting.\n\nI am actively seeking opportunities in robotics, mechatronics, R&D, business analytics, or engineering internships where I can contribute quantitative precision, creative engineering, and disciplined teamwork.",
+      "text": "I'm Abdur Rakib, a Mechanical Engineering undergraduate at Bangladesh University of Engineering and Technology (BUET), maintaining a 4.00 / 4.00 CGPA with a strong drive to translate first-principles physics and mathematics into functional hardware and software.\n\nMy core strengths span analytical problem-solving, embedded systems, mechatronics, and experimental prototyping. Whether building autonomous surface robotics like S.W.A.M.P. — integrating microcontrollers, GPS path planning, sensor arrays, and computer vision — or investigating thermal contact conductance and precision analog circuits in the lab, I thrive at the intersection of theory and execution.\n\nRooted in a competitive Physics, Math, and Debate background, I also value teaching, leadership, and community impact through over two years of STEM mentoring, Volunteer for Bangladesh, and my tenure as Olympiad Secretary at NASC. Outside the lab, I enjoy solving challenging problems, practicing Nazrul Sangeet, and hands-on crafting.\n\nI am actively seeking opportunities in robotics, mechatronics, R&D, business analytics, or engineering internships where I can contribute quantitative precision, creative engineering, and disciplined teamwork.",
       "skills": [
         "Embedded Systems & Microcontrollers",
         "Arduino (UNO / Mega 2560)",
@@ -1145,13 +1281,19 @@
     {
       "id": "s4",
       "type": "experience",
-      "title": "Leadership & Training",
+      "title": "Leadership, Teaching & Training",
       "items": [
+        {
+          "date": "2+ Years",
+          "title": "Academic Tutor & STEM Mentor",
+          "place": "Private Mentoring — SSC & HSC Science Students, Dhaka",
+          "desc": "Mentored 3 SSC and 6 HSC students in Physics, Mathematics, and foundational science concepts—delivering structured lectures, diagnostic Q&A sessions, and analytical exam strategies informed by Olympiad and national debate training."
+        },
         {
           "date": "Club Leadership",
           "title": "Olympiad Secretary",
           "place": "NASC — Neutrino Adamjee Cantonment College Science Club, Dhaka",
-          "desc": "Conducted training classes on competitive Olympiad problem-solving and authored original Olympiad question sets spanning Physics, Chemistry, Mathematics, and Biology."
+          "desc": "Conducted training sessions on competitive Olympiad topics and authored original Olympiad question sets spanning Physics, Chemistry, Mathematics, and Biology."
         },
         {
           "date": "Community Service",
@@ -1287,7 +1429,12 @@
 (function(){
   /* ---------- STATE ---------- */
   const fileState = JSON.parse(document.getElementById('site-data').textContent);
-  const DRAFT_KEY = 'portfolio-draft-v2';
+
+  // FIX: draft key is tied to the file's content. If you replace index.html with a new version,
+  // an old browser draft can no longer silently override it.
+  const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  const DRAFT_KEY = 'portfolio-draft-v3-' + hash(JSON.stringify(fileState));
+
   const canEdit = location.protocol === 'file:' ||
                   ['localhost','127.0.0.1'].includes(location.hostname) ||
                   /[?&]edit(\b|=|&|$)/.test(location.search);
@@ -1298,9 +1445,10 @@
   let editing = false;
 
   const THEMES = {
+    'buet-crimson': 'BUET Crimson & Navy',
     'businessman': 'Executive Navy & Gold',
-    'modern-light': 'Modern Cobalt Light',
     'dark': 'Obsidian Engineering Dark',
+    'modern-light': 'Modern Cobalt Light',
     'warm': 'Warm Editorial'
   };
   const TYPES = {
@@ -1322,8 +1470,9 @@
     education: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/></svg>',
     achievements: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4z"/><path d="M12 16v4M8 20h8"/></svg>',
     languages: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
-    contact: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>',
+    contact: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>',
     text: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
     gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>',
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
@@ -1334,10 +1483,13 @@
   };
 
   const $ = s => document.querySelector(s);
-  const app = $('#app'), nav = $('#nav');
+  const app = $('#app'), nav = $('#nav'), resumeModal = $('#resumeModal');
 
   /* ---------- HELPERS ---------- */
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
+  // FIX: the entity values were corrupted (the "'" entry was ''' which is a JavaScript syntax
+  // error that stopped the whole script, so nothing rendered). Restored proper HTML entities.
+  const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ESC_MAP[c]);
   const get = p => p.split('.').reduce((o,k)=>o==null?o:o[k], state);
   function set(p,v){ const ks=p.split('.'), last=ks.pop(); ks.reduce((o,k)=>o[k],state)[last]=v; }
   const uid = () => 's' + Math.random().toString(36).slice(2,8);
@@ -1383,6 +1535,84 @@
     catch(e){ toast('Auto-save storage is full (large images). Click Download to save your file.'); }
   }
 
+  /* ---------- BUILT-IN ATS RESUME PDF GENERATOR ---------- */
+  function openResumeModal(){
+    const hero = state.sections.find(s=>s.type==='hero') || {};
+    const about = state.sections.find(s=>s.type==='about') || {};
+    const edu = state.sections.find(s=>s.type==='education');
+    const projs = state.sections.find(s=>s.type==='projects');
+    const exp = state.sections.find(s=>s.type==='experience');
+    const awards = state.sections.find(s=>s.type==='achievements');
+    const langs = state.sections.find(s=>s.type==='languages');
+    const contact = state.sections.find(s=>s.type==='contact');
+
+    const contactLine = (contact?.items||[]).map(it => `<span>${esc(it.value)}</span>`).join('<span>•</span>');
+    const eduHTML = edu?.items?.length ? `<div class="rs-sec"><h2>Education</h2>${edu.items.map(it=>`
+      <div class="rs-row">
+        <div class="rs-row-top"><strong>${esc(it.place)}</strong><span>${esc(it.date)}</span></div>
+        <div class="rs-place">${esc(it.title)}</div>
+        ${it.desc ? `<div class="rs-desc">${esc(it.desc)}</div>` : ''}
+      </div>`).join('')}</div>` : '';
+
+    const projHTML = projs?.items?.length ? `<div class="rs-sec"><h2>Engineering & Technical Projects</h2>${projs.items.map(it=>`
+      <div class="rs-row">
+        <div class="rs-row-top"><strong>${esc(it.title)}</strong>${it.tags ? `<span>${esc(it.tags.split(',').slice(0,4).join(' • '))}</span>` : ''}</div>
+        <div class="rs-desc">${esc(String(it.desc||'').replace(/\n+/g,' '))}</div>
+      </div>`).join('')}</div>` : '';
+
+    const expHTML = exp?.items?.length ? `<div class="rs-sec"><h2>Leadership, Teaching & Training</h2>${exp.items.map(it=>`
+      <div class="rs-row">
+        <div class="rs-row-top"><strong>${esc(it.title)} — ${esc(it.place)}</strong><span>${esc(it.date)}</span></div>
+        ${it.desc ? `<div class="rs-desc">${esc(it.desc)}</div>` : ''}
+      </div>`).join('')}</div>` : '';
+
+    const awardHTML = awards?.items?.length ? `<div class="rs-sec"><h2>Selected Honors & Awards</h2><ul class="rs-list">${awards.items.map(it=>`
+      <li><strong>${esc(it.title)}</strong>${it.badge ? ` (${esc(it.badge)})` : ''}: ${esc(it.desc)}</li>`).join('')}</ul></div>` : '';
+
+    const skillsHTML = (about.skills?.length || langs?.items?.length) ? `<div class="rs-sec"><h2>Skills & Languages</h2>
+      ${about.skills?.length ? `<div class="rs-inline"><strong>Technical & Analytical:</strong> ${esc(about.skills.join(', '))}</div>` : ''}
+      ${langs?.items?.length ? `<div class="rs-inline" style="margin-top:4px"><strong>Languages:</strong> ${esc(langs.items.map(l=>`${l.name} (${l.level})`).join(', '))}</div>` : ''}
+    </div>` : '';
+
+    resumeModal.innerHTML = `
+      <div class="rm-bar">
+        <span><strong>Resume Preview</strong> — Generated live from your portfolio. Click "Print / Save as PDF" and choose <em>Save as PDF</em>.</span>
+        <div class="rm-actions">
+          <button type="button" class="rm-btn print" data-rm="print">⬇ Print / Save as PDF</button>
+          <button type="button" class="rm-btn" data-rm="close">Close</button>
+        </div>
+      </div>
+      <div class="resume-sheet">
+        <div class="rs-head">
+          <h1>${esc(state.name)}</h1>
+          <div class="rs-sub">${esc(hero.badge || hero.role || '')}</div>
+          <div class="rs-contact">${contactLine}</div>
+        </div>
+        ${eduHTML}${projHTML}${expHTML}${awardHTML}${skillsHTML}
+      </div>`;
+    resumeModal.classList.add('open');
+    resumeModal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeResumeModal(){
+    resumeModal.classList.remove('open');
+    resumeModal.setAttribute('aria-hidden','true');
+    resumeModal.innerHTML = '';
+    document.body.style.overflow = '';
+    document.body.classList.remove('printing-resume');
+  }
+  resumeModal.addEventListener('click', e=>{
+    if (e.target === resumeModal || e.target.closest('[data-rm="close"]')) { closeResumeModal(); return; }
+    if (e.target.closest('[data-rm="print"]')) {
+      document.body.classList.add('printing-resume');
+      window.print();
+      setTimeout(()=>document.body.classList.remove('printing-resume'), 400);
+    }
+  });
+  document.addEventListener('keydown', e=>{
+    if (e.key === 'Escape' && resumeModal.classList.contains('open')) closeResumeModal();
+  });
+
   /* ---------- RENDER HELPERS ---------- */
   function F(path, tag, cls, opts={}){
     const val = get(path) ?? '';
@@ -1396,7 +1626,7 @@
       : src;
     let body;
     if (imageSrc) {
-      body = `<img class="${cls}" src="${esc(imageSrc)}" alt="${esc(label)}" loading="lazy">`;
+      body = `<img class="${cls}" src="${esc(imageSrc)}" alt="${esc(label)}" loading="lazy" referrerpolicy="no-referrer">`;
     } else if (isHero) {
       body = `<div class="${cls}">${editing ? 'Click to upload photo' : 'Profile Photo'}</div>`;
     } else {
@@ -1435,7 +1665,14 @@
       case 'hero': {
         const contact = state.sections.find(x=>x.type==='contact');
         const projects = state.sections.find(x=>x.type==='projects');
-        const stats = (s.stats||[]).map((st,j)=>{
+        const resumeHref = safeHref(s.resumeUrl);
+        const resumeBtn = editing
+          ? `<button type="button" class="mini" data-act="link" data-path="${p}.resumeUrl" title="Optional: link a hosted PDF or leave blank to use built-in PDF generator">🔗 ${s.resumeUrl ? 'PDF: ' + esc(s.resumeUrl.slice(0,26)) : 'Set Resume PDF Link (or use built-in)'}</button>`
+          : (resumeHref
+              ? `<a class="btn accent-btn" href="${esc(resumeHref)}" target="_blank" rel="noopener">${ICONS.download}<span>Download Resume (PDF)</span></a>`
+              : `<button type="button" class="btn accent-btn" data-open-resume="1">${ICONS.download}<span>Download Resume (PDF)</span></button>`);
+        const statList = s.stats || [];
+        const stats = statList.map((st,j)=>{
           const q = `${p}.stats.${j}`;
           return `<div class="stat-card reveal">${itemCtrl(i,j,'stats')}
             ${F(`${q}.value`,'div','stat-val',{ph:'Metric'})}
@@ -1450,12 +1687,13 @@
               ${F(`${p}.role`,'div','role',{ph:'Your title'})}
               ${F(`${p}.intro`,'p','',{multi:1,ph:'Short intro'})}
               <div class="hero-actions">
+                ${resumeBtn}
                 ${contact ? `<a class="btn" href="#${contact.id}">${ICONS.mail}<span>Get in Touch</span></a>` : ''}
                 ${projects ? `<a class="btn outline" href="#${projects.id}">${ICONS.projects}<span>View Projects</span></a>` : ''}
               </div>
             </div>
           </div>
-          ${(stats || editing) ? `<div class="stats-grid">${stats}</div>` : ''}
+          ${(statList.length || editing) ? `<div class="stats-grid">${stats}</div>` : ''}
           ${addBtn(i,'Add highlight metric','iadd','stats')}
         </div></section>`;
       }
@@ -1591,7 +1829,7 @@
   }
 
   function render(){
-    document.body.dataset.theme = state.theme in THEMES ? state.theme : 'businessman';
+    document.body.dataset.theme = state.theme in THEMES ? state.theme : 'buet-crimson';
     document.body.classList.toggle('editing', editing);
     app.innerHTML = state.sections.length
       ? state.sections.map(section).join('')
@@ -1606,7 +1844,10 @@
     document.title = (state.name||'Portfolio') + ' | Portfolio';
     $('#brandMark').textContent = initials(state.name);
     ['#brand','#footname'].forEach(sel=>{
-      const el=$(sel); el.textContent = state.name||'';
+      const el=$(sel);
+      // FIX: only rewrite the text if it actually changed. Rewriting the element you are typing
+      // in moved the cursor to the start after every keystroke.
+      if (el.textContent !== (state.name||'')) el.textContent = state.name||'';
       if (editing) el.setAttribute('contenteditable','plaintext-only');
       else el.removeAttribute('contenteditable');
     });
@@ -1626,7 +1867,7 @@
         <button type="button" data-ui="discard" title="Revert unsaved local edits to the file version">Discard Draft</button>
         <button type="button" data-ui="done">Done</button>
       </div>`;
-    $('#editbar [data-ui=theme]').value = state.theme;
+    $('#editbar [data-ui=theme]').value = state.theme in THEMES ? state.theme : 'buet-crimson';
   }
   function setEditing(on){
     editing = on;
@@ -1680,6 +1921,11 @@
 
   let pickPath = null;
   app.addEventListener('click', e=>{
+    if (!editing && e.target.closest('[data-open-resume]')) {
+      e.preventDefault();
+      openResumeModal();
+      return;
+    }
     const b = e.target.closest('[data-act]');
     if (!b || !editing) return;
     e.preventDefault();
@@ -1705,7 +1951,11 @@
         break;
       case 'link': {
         const cur = get(b.dataset.path) || '';
-        const v = prompt('Enter a link (https://…, mailto:you@mail.com, tel:+880…). Leave empty to remove:', cur);
+        const isRes = /\.resumeUrl$/.test(b.dataset.path);
+        const msg = isRes
+          ? 'Enter a direct link to your Resume PDF (e.g. ./resume.pdf or Google Drive link). Leave empty to use the built-in Resume PDF generator:'
+          : 'Enter a link (https://…, mailto:you@mail.com, tel:+880…). Leave empty to remove:';
+        const v = prompt(msg, cur);
         if (v===null) return;
         set(b.dataset.path, v.trim());
         break;
@@ -1768,7 +2018,7 @@
         if (!confirm('Discard all unsaved draft edits and restore the file version?')) return;
         try { localStorage.removeItem(DRAFT_KEY); } catch(e){}
         state = JSON.parse(JSON.stringify(fileState));
-        $('#editbar [data-ui=theme]').value = state.theme;
+        $('#editbar [data-ui=theme]').value = state.theme in THEMES ? state.theme : 'buet-crimson';
         render();
         break;
       case 'done': setEditing(false); break;
@@ -1784,11 +2034,13 @@
     clone.querySelector('#app').innerHTML = '';
     clone.querySelector('#nav').innerHTML = '';
     clone.querySelector('#editui').innerHTML = '';
+    clone.querySelector('#resumeModal').innerHTML = '';
+    clone.querySelector('#resumeModal').className = '';
     clone.querySelector('#toast').className = '';
     clone.querySelector('#toast').textContent = '';
     clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
     const body = clone.querySelector('body');
-    body.classList.remove('editing');
+    body.classList.remove('editing','printing-resume');
     if (!body.getAttribute('class')) body.removeAttribute('class');
     body.setAttribute('data-theme', state.theme);
     body.removeAttribute('style');
